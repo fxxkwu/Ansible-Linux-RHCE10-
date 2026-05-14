@@ -1,0 +1,11 @@
+---
+# 20260507 11327082 ceUeval8
+- hosts: dev
+  become: yes
+  tasks:
+    - name: Create a directory with specific group and permissions
+      ansible.builtin.file:
+        path: "{{ dir1 }}"
+        state: directory
+        group: sharegrp
+        mode: '0755'

@@ -1,0 +1,40 @@
+---
+#20260507 11327082 ceUeval8
+- name: Configure LVM and Filesystem on balancers
+  hosts: balancers
+  tasks:
+    # 1. 使用 parted 在 /dev/vdc 建立一個使用整顆硬碟空間的分割區
+    - name: Create a new primary partition on /dev/vdc
+      community.general.parted:
+        device: /dev/vdc
+        number: 1
+        flags: [ lvm ]
+        state: present
+
+    # 2. 使用 lvg 建立 VG (vg_c)，PE 大小設定為 4M
+    - name: Create volume group lvm1vg
+      community.general.lvg:
+        vg: vg_c
+        pvs: /dev/vdc1
+        pesize: 4
+
+    # 3. 確保 LV 重新產生：先移除已存在的 lv_c (對應題目：已存在則移除)
+    - name: Remove the logical volume if it exists
+      community.general.lvol:
+        vg: vg_c
+        lv: lv_c
+        state: absent
+        force: true
+
+    # 4. 建立大小為 110M 的 LV (lv_c)
+    - name: Create logical volume lvm1lv
+      community.general.lvol:
+        vg: vg_c
+        lv: lv_c
+        size: 110
+
+    # 5. 使用 filesystem 模組格式化為 vfat (依參數 lvm1fs 設定)
+    - name: Create vfat filesystem on the logical volume
+      community.general.filesystem:
+        fstype: vfat
+        dev: /dev/vg_c/lv_c

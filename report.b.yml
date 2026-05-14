@@ -1,0 +1,14 @@
+---
+#20260507 11327082 ceUeval9
+- name: Report B Task
+  hosts: test
+  tasks:
+    - name: Update dyw-release with quoted values
+      ansible.builtin.lineinfile:
+        path: /etc/dyw-release
+        regexp: "^{{ item.key }}="
+        line: '{{ item.key }}="{{ item.value }}"'
+      loop:
+        - { key: "HOME_URL", value: "https://dywang.csie.cyut.edu.tw/" }
+        - { key: "ID", value: "{{ ansible_distribution }}" }
+        - { key: "VERSION_ID", value: "{{ ansible_distribution_version }}" }

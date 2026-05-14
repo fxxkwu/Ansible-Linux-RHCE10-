@@ -1,0 +1,28 @@
+---
+#20260430 11327082 ceUeval8
+- name: Setup webtest1 environment
+  hosts: dev
+  become: yes
+  tasks:
+    - name: Create group webtest1
+      ansible.builtin.group:
+        name: webtest1
+        state: present
+
+    - name: Create directory /webtest1
+      ansible.builtin.file:
+        path: /webtest1
+        state: directory
+        group: webtest1
+        mode: '0755'
+
+    - name: Create link /var/www/html/webtest1
+      ansible.builtin.file:
+        src: /webtest1
+        dest: /var/www/html/webtest1
+        state: link
+
+    - name: Create index1.html with IP
+      ansible.builtin.copy:
+        dest: /webtest1/index1.html
+        content: "WebTest1 on {{ ansible_default_ipv4.address }}"

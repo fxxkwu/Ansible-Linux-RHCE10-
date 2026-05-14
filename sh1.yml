@@ -1,0 +1,7 @@
+---
+#20260423 11327082 ceUeval7
+- hosts: dev
+  tasks:
+    - shell: "grep ID /etc/os-release > os11s.txt"
+      args:
+        chdir: "{{ dir }}"

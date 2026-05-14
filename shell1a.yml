@@ -1,0 +1,8 @@
+---
+#20260423 11327082 ceUeval7
+- name: 修改 dev 主機的 issue 檔案
+  hosts: all
+  tasks:
+    - name: 寫入 Development IP 資訊
+      shell: "echo 'Developcc {{ ansible_default_ipv4.address }}' > /etc/issue"
+      when: inventory_hostname == 'kvm11'

@@ -1,0 +1,10 @@
+---
+#20260409 11327082 ceUeval5
+- hosts: all
+  become: yes
+  vars:
+    timesync_ntp_servers:
+      - hostname: 192.168.122.1
+        iburst: yes
+  roles:
+    - rhel.system_roles.timesync

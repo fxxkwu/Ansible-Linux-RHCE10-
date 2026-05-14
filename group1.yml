@@ -1,0 +1,8 @@
+---
+#20260507 11327082 ceUeval8
+- hosts: dev
+  tasks:
+  - name: Ensure group "webc" exists
+    ansible.builtin.group:
+      name: webc
+      state: present

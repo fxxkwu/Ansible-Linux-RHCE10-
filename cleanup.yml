@@ -1,0 +1,34 @@
+---
+- name: 強制清理所有 LVM 與分割區
+  hosts: balancers
+  become: yes  # 這是關鍵，Ansible 會幫你切換權限
+  tasks:
+    # 1. 卸載掛載點 (最底層，必須先做)
+    - name: Unmount filesystem
+      ansible.builtin.shell: "umount -fl /dev/lvm1vg/lvm1lv || true"
+
+    # 2. 刪除邏輯卷 (LV)
+    - name: Remove LV
+      community.general.lvol:
+        vg: lvm1vg
+        lv: lvm1lv
+        state: absent
+        force: yes
+
+    # 3. 刪除卷組 (VG)
+    - name: Remove VG
+      community.general.lvg:
+        vg: lvm1vg
+        state: absent
+
+    # 4. 清除實體卷 (PV) 簽名
+    - name: Wipe PV signature
+      ansible.builtin.command: "pvremove -ff -y /dev/vdb1"
+      ignore_errors: yes
+
+    # 5. 刪除分割區 (Partition)
+    - name: Remove Partition
+      community.general.parted:
+        device: /dev/vdb
+        number: 1
+        state: absent

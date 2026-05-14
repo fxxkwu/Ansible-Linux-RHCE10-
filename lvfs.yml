@@ -1,0 +1,32 @@
+---
+# 20260507 11327082 ceUeval8
+- hosts: all
+  tasks:
+  - block:
+    - name: Create a logical volume of 200m
+      community.general.lvol:
+        vg: fieldwork
+        lv: datac
+        size: 202
+
+    rescue:
+    - ansible.builtin.debug:
+        msg: Could not create LV data of that size 202
+    - name: Create a logical volume of 100m
+      community.general.lvol:
+        vg: fieldwork
+        lv: datac
+        size: 102
+
+    always:
+    - name: Create a ext4
+      community.general.filesystem:
+        fstype: ext4
+        dev: /dev/fieldwork/datac
+
+    when: ansible_lvm.vgs.fieldwork is defined
+
+  - name: Debug message if VG fieldwork missing
+    ansible.builtin.debug:
+      msg: VG fieldwork does not exist 102
+    when: ansible_lvm.vgs.fieldwork is undefined

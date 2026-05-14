@@ -1,0 +1,15 @@
+---
+#20260409 11327082 ceUeval5
+- hosts: dev
+  tasks:
+    - name: Remove xz package
+      dnf:
+        name: xz
+        state: absent
+      notify: "install xz"
+
+  handlers:
+    - name: "install xz"
+      dnf:
+        name: xz
+        state: present

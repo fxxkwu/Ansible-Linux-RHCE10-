@@ -1,0 +1,27 @@
+---
+- hosts: balancers
+  tasks:
+  - name: Create a new primary partition with a size of 1.2GiB
+    community.general.parted:
+      device: /dev/vdb
+      number: 1
+      state: present
+      part_end: 1.2GiB
+      fs_type: ext4
+
+  - name: Create a ext4
+    community.general.filesystem:
+      fstype: ext4
+      dev: /dev/vdb1
+
+  - name: Create a directory if it does not exist
+    ansible.builtin.file:
+      path: /newpart
+      state: directory
+
+  - name: Mount up device
+    ansible.posix.mount:
+      path: /newpart
+      src: /dev/vdb1
+      fstype: ext4
+      state: mounted

@@ -1,0 +1,9 @@
+---
+#20260409 11327082 ceUeval5
+- hosts: prod
+  become: yes
+  vars:
+    postfix_conf:
+      relayhost: deyu.wang
+  roles:
+    - rhel.system_roles.postfix

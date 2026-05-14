@@ -1,0 +1,11 @@
+---
+#20260416 11327082 ceUeval6
+- name: 產生進階 hosts 檔案
+  hosts: all
+  become: yes
+  tasks:
+    - name: 使用 hosts2.j2 產生 /opt/mycri
+      template:
+        src: hosts2.j2
+        dest: /opt/mycri
+      when: "'test' in group_names"

@@ -1,0 +1,8 @@
+---
+#20260430 11327082 ceUeval8
+- hosts: dev
+  tasks:
+  - name: Remove a volume group with name vg1
+    community.general.lvg:
+      vg: vg1
+      state: absent

@@ -1,0 +1,16 @@
+---
+# 20260423 11327082 ceUeval7
+- hosts: prod balancers
+  become: yes
+  tasks:
+    - name: 情況 A：當 vda5 存在時，讀取 /etc/os-release
+      shell: 
+        cmd: "grep ID /etc/os-release > osarc.txt"
+        chdir: "{{ dir }}"
+      when: ansible_devices.vda.partitions.vda5 is defined
+
+    - name: 情況 B：當 vda5 不存在時，讀取 /etc/profile
+      shell: 
+        cmd: "grep ID /etc/profile > osarc.txt"
+        chdir: "{{ dir }}"
+      when: ansible_devices.vda.partitions.vda5 is not defined

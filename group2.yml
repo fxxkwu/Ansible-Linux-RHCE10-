@@ -1,0 +1,8 @@
+---
+#20260507 11327082 ceUeval8
+- hosts: test
+  tasks:
+  - name: Ensure group "{{ gname }}" exists
+    ansible.builtin.group:
+      name: "{{ gname }}"
+      state: present

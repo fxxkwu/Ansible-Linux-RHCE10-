@@ -1,0 +1,14 @@
+---
+#20260423 11327082 ceUeval7
+- hosts: all
+  tasks:
+    - ansible.builtin.shell: 
+        echo 'Development {{inventory_hostname}}' > /etc/issue
+      when: '"dev" in group_names'
+    - ansible.builtin.shell: 
+        echo 'Test {{inventory_hostname}}' > /etc/issue
+      when: '"test" in group_names'
+    - ansible.builtin.shell: 
+        echo 'Production {{inventory_hostname}}' > /etc/issue
+      when: '"prod" in group_names'
+

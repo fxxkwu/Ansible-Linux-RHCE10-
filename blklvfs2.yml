@@ -1,0 +1,26 @@
+---
+- hosts: test
+  tasks:
+  - block:
+    - name: Create a logical volume of 200m
+      community.general.lvol:
+        vg: fieldwork
+        lv: test
+        size: 200
+
+    rescue:
+    - ansible.builtin.debug:
+        msg: Could not create logical volume of that size
+    - name: Create a logical volume of 100m
+      community.general.lvol:
+        vg: fieldwork
+        lv: test
+        size: 100
+
+    always:
+    - name: Create a ext4
+      community.general.filesystem:
+        fstype: ext4
+        dev: /dev/fieldwork/test
+
+    when: ansible_lvm.vgs.fieldwork is defined

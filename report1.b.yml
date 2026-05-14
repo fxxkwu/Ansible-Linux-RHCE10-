@@ -1,0 +1,27 @@
+---
+#20260507 11327082 ceUeval9
+- name: Report 1B - Multi-host Precise Task
+  hosts: dev test
+  tasks:
+    - name: Copy report1.orig to /root/report1.b.txt
+      ansible.builtin.copy:
+        src: report1.orig
+        dest: /root/report1.b.txt
+
+    - name: Insert DATE after OS
+      ansible.builtin.lineinfile:
+        path: /root/report1.b.txt
+        insertafter: "^OS="
+        line: "DATE={{ ansible_date_time.date }}"
+
+    - name: Replace variables with defaults
+      ansible.builtin.lineinfile:
+        path: /root/report1.b.txt
+        regexp: "^{{item.key}}="
+        line: "{{item.key}}={{item.value}}"
+      loop:
+        - { key: "HOST", value: "{{inventory_hostname | default('NONE')}}" }
+        - { key: "BIOS", value: "{{ansible_bios_version | default('NONE')}}" }
+        - { key: "VDA_SIZE", value: "{{ansible_devices.vda.size | default('NONE')}}" }
+        - { key: "VDC_SIZE", value: "{{ansible_devices.vdc.size | default('NONE')}}" }
+        - { key: "OS", value: "{{ansible_os_family | default('NONE')}}" }

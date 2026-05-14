@@ -1,0 +1,9 @@
+---
+#20260416 11327082 ceUeval6
+- hosts: all
+  become: yes
+  tasks:
+    - template:
+        src: hosts.j2
+        dest: /opt/myhc
+      when: '"test" in group_names'

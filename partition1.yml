@@ -1,0 +1,62 @@
+---
+# 20260430 11327082 ceUeval11
+- hosts: balancers
+  become: yes
+  vars:
+    partsize1: "110M"
+  tasks:
+    - name: 嘗試分割與錯誤處理
+      block:
+        - name: 嘗試建立 1.3GiB 分割區
+          community.general.parted:
+            device: /dev/vdb
+            number: 1
+            state: present
+            part_end: 1.3GiB
+            fs_type: vfat
+
+      rescue:
+        - name: 判斷錯誤原因並補救
+          block:
+            - name: 檢查磁碟是否存在
+              stat:
+                path: /dev/vdb
+              register: disk_stat
+
+            - name: 輸出磁碟不存在訊息
+              debug:
+                msg: "Disk /dev/vdb does not exist"
+              when: not disk_stat.stat.exists
+
+            - name: 處理空間不足並嘗試較小空間
+              block:
+                - debug:
+                    msg: "Could not create partition of that size"
+                - community.general.parted:
+                    device: /dev/vdb
+                    number: 1
+                    state: present
+                    part_end: "{{ partsize1 }}"
+                    fs_type: vfat
+              when: disk_stat.stat.exists
+
+    - name: 格式化與掛載 (只有在分割區存在時執行)
+      block:
+        - name: Create a vfat filesystem
+          community.general.filesystem:
+            fstype: vfat
+            dev: /dev/vdb1
+            force: yes
+
+        - name: Create a directory
+          ansible.builtin.file:
+            path: /newmnt
+            state: directory
+
+        - name: Mount up device
+          ansible.posix.mount:
+            path: /newmnt
+            src: /dev/vdb1
+            fstype: vfat
+            state: mounted
+      ignore_errors: yes

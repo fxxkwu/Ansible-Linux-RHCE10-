@@ -1,0 +1,7 @@
+total 0
+drwxr-xr-x. 3 ceuser ceuser 19 Apr  9 15:18 ansible
+drwxr-xr-x. 2 ceuser ceuser 24 Apr  9 14:17 ansible.posix-2.1.0.info
+drwxr-xr-x. 3 ceuser ceuser 21 Apr  9 15:19 community
+drwxr-xr-x. 2 ceuser ceuser 24 Apr  9 14:17 community.general-12.5.0.info
+drwxr-xr-x. 3 ceuser ceuser 23 Apr  9 15:43 mynmspace
+drwxr-xr-x. 3 ceuser ceuser 26 Apr  9 15:19 rhel

@@ -1,0 +1,25 @@
+---
+# 20260507 11327082 ceUeval9
+- hosts: test
+  become: yes
+  tasks:
+    - name: 使用 shell 模組將 os-release 導向到指定檔案
+      ansible.builtin.shell: cat /etc/os-release > /etc/dyw-release
+
+    - name: 修改 HOME_URL 為指定網址 (包含雙引號)
+      ansible.builtin.lineinfile:
+        path: /etc/dyw-release
+        regexp: '^HOME_URL='
+        line: 'HOME_URL="https://dywang.csie.cyut.edu.tw/"'
+
+    - name: 確認 sudoers 沒有設定 wheel 群組 (註解掉)
+      ansible.builtin.replace:
+        path: /etc/sudoers
+        regexp: '^(%wheel\s+ALL=\(ALL\)\s+ALL)'
+        replace: '# \1'
+
+    - name: 處理 domain 檔案 (如果不存在則產生)
+      ansible.builtin.lineinfile:
+        path: /tmp/linf1
+        line: 'linf1_test'
+        create: yes

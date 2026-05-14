@@ -1,0 +1,11 @@
+---
+#20260507 11327082 ceUeval8
+- name: Create symbolic link for web1
+  hosts: dev
+  become: yes
+  tasks:
+    - name: Link /var/www/html/web1 to custom directory
+      ansible.builtin.file:
+        src: "{{ link1 }}"
+        dest: /var/www/html/web1
+        state: link

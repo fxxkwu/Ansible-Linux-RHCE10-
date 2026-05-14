@@ -1,0 +1,10 @@
+---
+# 20260423 11327082 ceUeval7
+- hosts: prod balancers
+  become: yes
+  tasks:
+    - name: 執行 grep ID 指令並判斷 vda5 存在
+      shell: 
+        cmd: "grep ID /etc/os-release > idzdc.txt"
+        chdir: "{{ dir }}"
+      when: ansible_devices.vda.partitions.vda3 is defined

@@ -1,0 +1,9 @@
+---
+#20260409 11327082 ceUeval5
+- hosts: dev
+  tasks:
+    - name: List files using shell and loop
+      shell: "ls {{ item }}"
+      loop:
+        - "{{ f1 }}"
+        - "{{ f2 }}"

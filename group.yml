@@ -1,0 +1,10 @@
+---
+#20260507 11327082 ceUeval8
+- name: 建立 sharegrp 群組
+  hosts: dev
+  become: yes
+  tasks:
+    - name: Create group sharegrp
+      ansible.builtin.group:
+        name: sharegrp
+        state: present

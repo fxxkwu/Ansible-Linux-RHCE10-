@@ -1,0 +1,7 @@
+---
+#20260423 11327082 ceUeval7
+- hosts: all
+  tasks:
+    - ansible.builtin.shell: 
+        echo 'Development {{inventory_hostname}}' > /etc/issue
+      when: '"dev" in group_names'

@@ -1,0 +1,10 @@
+---
+#20260430 11327082 ceUeval8
+- hosts: dev
+  tasks:
+  - name: Remove the logical volume.
+    community.general.lvol:
+      vg: fieldwork
+      lv: test
+      state: absent
+      force: true
